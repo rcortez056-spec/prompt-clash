@@ -120,7 +120,7 @@ word limits that might apply to different parts of the answer.
 
 It reads rules as plain English, so it will sometimes flag two rules that apply to different situations.
 
-- Rules containing `if`, `when`, `unless` and similar words are skipped, since they usually scope a rule.
+- Rules containing `if`, `when`, `unless`, `except`, `other than` and similar words are skipped, since they usually scope a rule.
 - Text inside code fences is skipped.
 - Add `prompt-clash: ignore` to any line (for example in an HTML comment) to skip it.
 
@@ -130,6 +130,7 @@ It reads rules as plain English, so it will sometimes flag two rules that apply 
 - It matches patterns, not meaning. It will miss contradictions that use different words for the same idea,
   and it cannot tell that two rules are meant for different contexts.
 - It checks one prompt at a time, not how a prompt interacts with tools or retrieved context.
+- A rule scoped with a plain `for` ("Always cite sources for policy answers" and "Never cite sources for casual chat") is still flagged; use `prompt-clash: ignore` on the line if that happens.
 
 ## Development
 
