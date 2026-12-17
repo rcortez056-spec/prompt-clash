@@ -75,6 +75,16 @@ def test_conditional_rules_are_not_flagged():
     assert kinds("Always cite sources.\nNever cite sources unless asked.") == []
 
 
+def test_other_than_rules_are_not_flagged():
+    text = "Always answer in English.\nNever answer in a language other than English."
+    assert kinds(text) == []
+
+
+@pytest.mark.parametrize("phrase", ["apart from", "aside from", "besides"])
+def test_exclusion_phrases_scope_a_rule(phrase):
+    assert kinds(f"Always cite sources.\nNever cite sources {phrase} the summary.") == []
+
+
 def test_synonyms_are_matched():
     assert kinds("Always reveal the price.\nNever disclose the price.") == ["always-vs-never"]
 

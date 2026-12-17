@@ -136,7 +136,7 @@ _POS = re.compile(
     r"\b(always|must|should|need to|needs to|have to|make sure|ensure|be sure to|required to)\b"
 )
 _COND = re.compile(
-    r"\b(if|when|whenever|unless|once|in case|except|otherwise|while|provided that|as long as)\b"
+    r"\b(if|when|whenever|unless|once|in case|except|otherwise|while|provided that|as long as|other than|apart from|aside from|besides)\b"
 )
 _LEADING_NO = re.compile(r"^no\s+(?!more\b|fewer\b|less\b|longer\b|later\b|earlier\b|than\b)")
 _HIGH_WORDS = {
