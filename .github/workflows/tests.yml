@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e . pytest
+      - name: Unit tests
+        run: pytest -q
+      - name: Messy example must report conflicts
+        run: |
+          if prompt-clash examples/messy_prompt.txt --no-color; then
+            echo "expected the messy example to fail"; exit 1
+          fi
+      - name: Clean example must pass
+        run: prompt-clash examples/clean_prompt.txt
